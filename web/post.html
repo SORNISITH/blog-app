@@ -1,0 +1,8 @@
+{{template "top" .}}
+<article class="post">
+{{with .Post}}<h1>{{.Title}}</h1>
+<p class="muted">{{if .Published}}<time datetime="{{.PublishedAt.Format "2006-01-02"}}">{{date .PublishedAt}}</time>{{else}}<b>Draft, only writers see it</b>{{end}} {{range .Tags}}<a href="/?tag={{.}}">#{{.}}</a> {{end}}{{if $.Writer}}<a href="/admin/posts/{{.ID}}">Edit</a>{{end}}</p>
+{{if .Image}}<img class="cover" src="{{small .Image}}" alt="">{{end}}{{end}}
+{{.Body}}
+</article>
+{{template "end" .}}

@@ -1,0 +1,74 @@
+# blog-app: A complete blog in one folder
+
+Start a new blog with one command. Posts in Markdown, images, tags, search, RSS, login and backups are connected in one Go program. Your own changes go in `blog.go` and `web/`.
+
+## Configuration
+
+```bash
+git clone https://github.com/SORNISITH/blog-app my-blog && cd my-blog
+make run  # http://localhost:8080
+make seed # in a second terminal: example posts
+```
+
+- Needs Go, Docker and `make`.
+- `make run` starts PostgreSQL and MinIO, and makes `.env` with new passwords when it is missing.
+- Owner login: `ADMIN_EMAILS` and `ADMIN_PASSWORD` in `.env`, then **Write**.
+
+### Config
+
+| Variable | Purpose | Default |
+| --- | --- | --- |
+| `APP_NAME` / `BLOG_ABOUT` | name / one sentence on the first page | `My blog` |
+| `ADMIN_EMAILS` / `ADMIN_PASSWORD` | owner account, change it before the first start | `owner@example.com` / random |
+| `BLOG_LANG` | language of the posts | `en` |
+| `BLOG_THEME` / `BLOG_CSS` | `auto` `light` `dark` / `:root{--primary:#a30}` | `auto` / none |
+| `DATABASE_URL` | PostgreSQL; empty = SQLite in `DATA_DIR` | made by `make setup` |
+| `S3_*` | MinIO, Amazon S3 or Cloudflare R2; empty `S3_ENDPOINT` = folder in `DATA_DIR` | made by `make setup` |
+| `SMTP_*` | email server | log only; required online |
+| `ALERT_EMAIL` | gets app errors | off |
+| `GOOGLE_*` `TELEGRAM_*` | login buttons | off |
+| `DOMAIN` | your domain | required online |
+
+## Custom
+
+| File | Change |
+| --- | --- |
+| `web/*.html` `web/blog.css` | pages and colors |
+| `blog.go` | posts, search, feed |
+| `app.go` | modules and their settings |
+
+Give a helper the role `writer` on `/admin/roles`: posts and images, not users.
+
+## Commands
+
+| Command | Does |
+| --- | --- |
+| `make run` | starts everything |
+| `make seed` | example posts, only in an empty blog |
+| `make test` | checks the code |
+| `make stop` | stops everything, the data stays |
+| `make psql` | opens the database |
+| `make backup` | saves the database in `backups/` |
+| `make restore FILE= SURE=yes` | replaces the database with a backup |
+| `make deploy` / `make logs` | online with HTTPS / its log |
+
+## Endpoints
+
+| Method | Path | Returns |
+| --- | --- | --- |
+| `GET` | `/` `/?tag=` `/?q=` `/?page=` | posts |
+| `GET` | `/p/:slug` | one post |
+| `GET` | `/rss.xml` `/sitemap.xml` `/robots.txt` | feed and search engines |
+| `GET` `POST` | `/admin/posts` `/admin/posts/:id` | write posts, role `writer` |
+| `GET` | `/login` `/register` `/account` `/admin/roles` | accounts and roles |
+| `GET` | `/healthz` | `200`, or `503` when the database is down |
+
+## Limits
+
+- Until the modules have a release: clone the modules from the `replace` lines in `go.mod` next to this folder.
+- HTML inside a post is not shown.
+- `make backup` and the daily backup save the database, not the images.
+- A new address of a post breaks old links to it.
+- Deleting a post does not delete its images.
+- One server.
+- MinIO has the license AGPL-3.0; it runs as its own program and is not changed.

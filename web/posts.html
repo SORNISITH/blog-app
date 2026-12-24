@@ -1,0 +1,8 @@
+{{template "top" .}}
+<h1>Posts</h1>
+<p><a class="btn" href="/admin/posts/new">New post</a></p>
+<table><thead><tr><th>Title</th><th>Date</th></tr></thead><tbody>
+{{range .Posts}}<tr><td><a href="/admin/posts/{{.ID}}">{{.Title}}</a></td><td>{{if .Published}}{{date .PublishedAt}}{{else}}<b>Draft</b>{{end}}</td></tr>{{else}}<tr><td colspan="2">No posts yet.</td></tr>{{end}}
+</tbody></table>
+{{template "turn" .}}
+{{template "end" .}}

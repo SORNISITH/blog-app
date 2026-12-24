@@ -1,0 +1,10 @@
+{{template "top" .}}
+{{if .Query}}<h1>Results for “{{.Query}}”</h1>{{else if .Tag}}<h1>#{{.Tag}}</h1>{{else}}<h1 class="about">{{or .About .Blog}}</h1>{{end}}
+{{range .Posts}}<article class="entry">
+  <div><h2><a href="/p/{{.Slug}}">{{.Title}}</a></h2>
+  {{if .Summary}}<p>{{.Summary}}</p>{{end}}
+  <p class="muted"><time datetime="{{.PublishedAt.Format "2006-01-02"}}">{{date .PublishedAt}}</time> {{range .Tags}}<a href="/?tag={{.}}">#{{.}}</a> {{end}}</p></div>
+  {{if .Image}}<img src="{{small .Image}}" alt="" loading="lazy">{{end}}
+</article>{{else}}<p>Nothing here yet.</p>{{end}}
+{{template "turn" .}}
+{{template "end" .}}

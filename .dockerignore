@@ -1,0 +1,6 @@
+.env
+.git
+data
+backups
+*.db
+go.work*

@@ -1,0 +1,24 @@
+{{define "top"}}<!doctype html>
+<html lang="{{.Lang}}" data-theme="{{.Theme}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}}{{if ne .Title .Blog}}, {{.Blog}}{{end}}</title>
+{{with .Post}}{{if .Summary}}<meta name="description" content="{{.Summary}}">{{end}}<meta property="og:title" content="{{.Title}}">{{if .Image}}<meta property="og:image" content="{{if eq (slice .Image 0 1) "/"}}{{$.URL}}{{end}}{{.Image}}">{{end}}{{else}}<meta name="description" content="{{.About}}">{{end}}
+<link rel="alternate" type="application/rss+xml" title="{{.Blog}}" href="/rss.xml">
+<link rel="stylesheet" href="/web/blog.css">
+{{if .CSS}}<style>{{.CSS}}</style>{{end}}
+</head>
+<body>
+<a class="skip" href="#main">Go to the content</a>
+<header>
+  <a class="name" href="/">{{.Blog}}</a>
+  <form role="search" action="/"><input type="search" name="q" value="{{.Query}}" placeholder="Search" aria-label="Search"></form>
+  <nav>{{if .Writer}}<a href="/admin/posts">Write</a>{{end}}{{if .User}}<a href="/account">Account</a><form method="post" action="/api/logout"><button class="link">Sign out</button></form>{{else}}<a href="/login">Sign in</a>{{end}}</nav>
+</header>
+<main id="main" tabindex="-1">{{end}}
+{{define "end"}}</main>
+<footer><a href="/rss.xml">RSS</a></footer>
+</body>
+</html>{{end}}
+{{define "turn"}}{{if or .Newer .Older}}<p class="turn">{{if .Newer}}<a href="{{.Newer}}">Newer posts</a>{{end}}{{if .Older}}<a class="older" href="{{.Older}}">Older posts</a>{{end}}</p>{{end}}{{end}}

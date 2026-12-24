@@ -1,0 +1,19 @@
+{{template "top" .}}
+<h1>{{.Title}}</h1>
+{{if .Error}}<p class="error" role="alert">{{.Error}}</p>{{end}}
+{{with .Post}}<form method="post" action="/admin/posts/{{$.ID}}" id="edit">
+<label>Title <input name="title" value="{{.Title}}" maxlength="200" required></label>
+<label>Short text for the list <input name="summary" value="{{.Summary}}" maxlength="500"></label>
+<label>Text in Markdown <textarea name="body">{{.Body}}</textarea></label>
+<label>Add an image to the text <input type="file" id="add" accept="image/*"></label>
+<div class="pair"><label>Tags, with a comma between <input name="tags" value="{{.TagText}}"></label>
+<label>Address, made from the title when empty <input name="slug" value="{{.Slug}}" maxlength="100"></label></div>
+<label>Image on top <input name="image" value="{{.Image}}" maxlength="1000"></label>
+<label>Upload the image on top <input type="file" id="cover" accept="image/*"></label>
+<p id="state" role="status"></p>
+<p class="row"><button name="publish" value="yes" class="btn">{{if .Published}}Save{{else}}Publish{{end}}</button>
+<button name="publish" value="no">{{if .Published}}Hide again{{else}}Save as draft{{end}}</button></p>
+</form>
+{{if .ID}}<form method="post" action="/admin/posts/{{.ID}}/delete" id="delete"><button class="bad">Delete this post</button></form>{{end}}{{end}}
+<script src="/web/edit.js" defer></script>
+{{template "end" .}}

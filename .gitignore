@@ -1,0 +1,7 @@
+.env
+data/
+backups/
+vendor/
+*.db
+go.work*
+blog-app
