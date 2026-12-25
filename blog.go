@@ -82,7 +82,7 @@ func (a *app) openBlog(ctx context.Context) error {
 	a.router.GET("/robots.txt", func(c *gin.Context) {
 		c.String(http.StatusOK, "User-agent: *\nDisallow: /admin/\nSitemap: %s/sitemap.xml\n", a.url)
 	})
-	for _, name := range []string{"blog.css", "edit.js"} {
+	for _, name := range []string{"blog.css", "edit.js", "talk.js"} {
 		a.router.GET("/web/"+name, func(c *gin.Context) {
 			c.Header("Cache-Control", "no-cache")
 			c.FileFromFS("web/"+name, http.FS(webFS))
@@ -93,6 +93,7 @@ func (a *app) openBlog(ctx context.Context) error {
 	admin.GET("/:id", a.editPost)
 	admin.POST("/:id", a.savePost)
 	admin.POST("/:id/delete", a.deletePost)
+	admin.POST("/:id/news", a.sendNews)
 	return nil
 }
 
@@ -412,6 +413,10 @@ func (a *app) savePost(c *gin.Context) {
 // deletePost [Route]: POST /admin/posts/:id/delete
 func (a *app) deletePost(c *gin.Context) {
 	if _, err := a.db.DB.ExecContext(c.Request.Context(), a.sql("DELETE FROM blog_posts WHERE id = ?"), c.Param("id")); err != nil {
+		a.fail(c, err)
+		return
+	}
+	if _, err := a.db.DB.ExecContext(c.Request.Context(), a.sql("DELETE FROM nz_comments WHERE topic = ?"), topic(c.Param("id"))); err != nil {
 		a.fail(c, err)
 		return
 	}

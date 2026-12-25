@@ -76,7 +76,8 @@ func TestBlogStory(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	if _, err := a.auth.AdminCreateUser(t.Context(), "ann@example.com", "ann", "password1"); err != nil {
+	user, err := a.auth.AdminCreateUser(t.Context(), "ann@example.com", "ann", "password1")
+	if err != nil {
 		t.Fatal(err)
 	}
 	root, ann, guest := &visitor{a, map[string]*http.Cookie{}}, &visitor{a, map[string]*http.Cookie{}}, &visitor{a, map[string]*http.Cookie{}}
@@ -133,4 +134,45 @@ func TestBlogStory(t *testing.T) {
 	guest.get(t, "/web/blog.css", 200)
 	guest.get(t, "/admin/posts/zzz", 303)
 	root.get(t, "/admin/posts/zzz", 404)
+
+	posts, _, err := a.list(t.Context(), Filter{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	say := func(v *visitor, topic string, status int) {
+		t.Helper()
+		v.do(t, "POST", "/api/comments", "application/json", strings.NewReader(`{"topic":"`+topic+`","text":"nice <b>post</b>"}`), status)
+	}
+	say(guest, "post:"+posts[0].ID, 401)
+	say(ann, "post:none", 403)
+	say(ann, "post:"+posts[0].ID, 200)
+	list := "/api/comments?topic=post:" + posts[0].ID
+	if strings.Contains(guest.get(t, list, 200), "nice") {
+		t.Error("a comment is public before the check")
+	}
+	ann.get(t, "/admin/comments", 403)
+	comment := regexp.MustCompile(`/admin/comments/(\w+)`).FindString(root.get(t, "/admin/comments", 200))
+	root.post(t, comment, url.Values{"do": {"show"}, "reply": {"thanks"}}, 303)
+	if text := guest.get(t, list, 200); !strings.Contains(text, "nice") || !strings.Contains(text, "thanks") {
+		t.Error("the comment is missing: ", text)
+	}
+	guest.do(t, "POST", "/api/newsletter", "application/json", strings.NewReader(`{"email":"new@example.com"}`), 200)
+	ann.post(t, "/admin/posts/"+posts[0].ID+"/news", nil, 403)
+	root.post(t, "/admin/posts/"+posts[0].ID+"/news", nil, 200)
+	root.post(t, "/admin/posts/none/news", nil, 404)
+
+	ann.do(t, "PUT", "/api/users/me", "application/json", strings.NewReader(`{"phone":"012 345 678"}`), 200)
+	ann.get(t, "/api/users", 403)
+	if list := root.get(t, "/api/users", 200); !strings.Contains(list, "012 345 678") || strings.Count(list, `"id"`) != 2 {
+		t.Error("the owner does not see every user: ", list)
+	}
+	if err := a.auth.AdminDeleteUser(t.Context(), user.ID); err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(guest.get(t, list, 200), "nice") {
+		t.Error("comments left")
+	}
+	if strings.Contains(root.get(t, "/api/users", 200), "012 345 678") {
+		t.Error("details left")
+	}
 }

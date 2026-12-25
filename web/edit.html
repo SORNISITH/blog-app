@@ -14,6 +14,7 @@
 <p class="row"><button name="publish" value="yes" class="btn">{{if .Published}}Save{{else}}Publish{{end}}</button>
 <button name="publish" value="no">{{if .Published}}Hide again{{else}}Save as draft{{end}}</button></p>
 </form>
+{{if .Published}}<form method="post" action="/admin/posts/{{.ID}}/news" id="news"><button>Email this post to the newsletter</button></form>{{end}}
 {{if .ID}}<form method="post" action="/admin/posts/{{.ID}}/delete" id="delete"><button class="bad">Delete this post</button></form>{{end}}{{end}}
 <script src="/web/edit.js" defer></script>
 {{template "end" .}}

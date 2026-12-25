@@ -1,0 +1,9 @@
+{{template "top" .}}
+<h1>Comments to check</h1>
+{{range .Comments}}<form class="check" method="post" action="/admin/comments/{{.ID}}">
+<b>{{.Name}}</b>
+<p>{{.Text}}</p>
+<label>Your answer, can be empty <textarea name="reply" maxlength="2000"></textarea></label>
+<p class="row"><button class="btn" name="do" value="show">Show it</button> <button class="bad" name="do" value="delete">Delete</button></p>
+</form>{{else}}<p>Nothing to check.</p>{{end}}
+{{template "end" .}}

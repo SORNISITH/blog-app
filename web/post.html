@@ -5,4 +5,11 @@
 {{if .Image}}<img class="cover" src="{{small .Image}}" alt="">{{end}}{{end}}
 {{.Body}}
 </article>
+{{if .Post.Published}}<section id="talk" data-topic="post:{{.Post.ID}}" hidden>
+<h2>Comments</h2>
+<ul></ul>
+<p id="signin"><a href="/login">Sign in</a> to write a comment.</p>
+<form hidden><label>Your comment <textarea name="text" maxlength="2000" required></textarea></label><button class="btn">Send</button></form>
+<p role="status"></p>
+</section>{{end}}
 {{template "end" .}}

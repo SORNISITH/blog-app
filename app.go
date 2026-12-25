@@ -20,13 +20,16 @@ import (
 	authpermui "github.com/SORNISITH/auth-perm-ui"
 	authui "github.com/SORNISITH/auth-ui"
 	backupapi "github.com/SORNISITH/backup-api"
+	commentapi "github.com/SORNISITH/comment-api"
 	dbconnector "github.com/SORNISITH/db-connector"
 	errorui "github.com/SORNISITH/error-ui"
 	fileapi "github.com/SORNISITH/file-api"
 	guardapi "github.com/SORNISITH/guard-api"
 	jobapi "github.com/SORNISITH/job-api"
 	mailapi "github.com/SORNISITH/mail-api"
+	newsletterapi "github.com/SORNISITH/newsletter-api"
 	searchapi "github.com/SORNISITH/search-api"
+	userapi "github.com/SORNISITH/user-api"
 	"github.com/gin-gonic/gin"
 )
 
@@ -34,18 +37,21 @@ const maxBody = 8 << 20 // a long Khmer post is big in a form
 
 // app [Private]: the connected modules.
 type app struct {
-	name    string
-	dataDir string
-	url     string
-	router  *gin.Engine
-	db      *dbconnector.Connector
-	auth    *authapi.Module
-	perms   *authperm.Module
-	audit   *auditapi.Module
-	files   *fileapi.Module
-	mail    *mailapi.Module
-	jobs    *jobapi.Module
-	search  *searchapi.Module
+	name     string
+	dataDir  string
+	url      string
+	router   *gin.Engine
+	db       *dbconnector.Connector
+	auth     *authapi.Module
+	perms    *authperm.Module
+	audit    *auditapi.Module
+	files    *fileapi.Module
+	users    *userapi.Module
+	mail     *mailapi.Module
+	jobs     *jobapi.Module
+	search   *searchapi.Module
+	comments *commentapi.Module
+	news     *newsletterapi.Module
 }
 
 // newApp [Private]: reads the settings and connects every module.
@@ -102,7 +108,13 @@ func (a *app) connect(ctx context.Context, auth authapi.Config, dsn string) erro
 	auth.ResetNotifier, auth.ConfirmNotifier = authMail{a.mail}, authMail{a.mail}
 	auth.EnableAccount, auth.EnablePasskeys = true, true
 	auth.OnDelete = a.deleteUserData
-	auth.OnLogin = func(c *gin.Context, user authapi.User) { a.audit.LogUser(c, user, "login", "", nil) }
+	auth.OnLogin = func(c *gin.Context, user authapi.User) {
+		a.audit.LogUser(c, user, "login", "", nil)
+		// An empty row, so the owner sees every user in the list.
+		if err := a.users.Ensure(c.Request.Context(), user.ID); err != nil {
+			slog.Error("user details", "error", err)
+		}
+	}
 	a.auth = authapi.New(auth)
 	a.jobs = jobapi.New(jobapi.Config{DB: db, Dialect: dialect})
 	a.perms = authperm.New(authperm.Config{
@@ -142,7 +154,14 @@ func (a *app) connect(ctx context.Context, auth authapi.Config, dsn string) erro
 	if err := a.files.Init(); err != nil {
 		return err
 	}
+	a.users = userapi.New(userapi.Config{Router: a.router, Auth: a.auth, DB: db, Dialect: dialect, Admin: a.perms.Require("users", "manage")})
+	if err := a.users.Init(); err != nil {
+		return err
+	}
 	if err := a.openBlog(ctx); err != nil {
+		return err
+	}
+	if err := a.openTalk(); err != nil {
 		return err
 	}
 
@@ -191,15 +210,10 @@ func (a *app) newRouter() error {
 		c.AbortWithStatus(http.StatusInternalServerError)
 	}))
 	// Phones share one address.
-	if err := guardapi.New(guardapi.Config{Router: a.router, PerMinute: 1500, Burst: 500, HTTPS: strings.HasPrefix(a.url, "https://")}).Init(); err != nil {
+	if err := guardapi.New(guardapi.Config{Router: a.router, PerMinute: 1500, Burst: 500, HTTPS: strings.HasPrefix(a.url, "https://"),
+		MaxBody: maxBody, Uploads: []string{"/api/files"}, BlockAfter: 300, OnBlock: func(_ *gin.Context, key string) { slog.Warn("visitor blocked for 10 minutes", "visitor", key) }}).Init(); err != nil {
 		return err
 	}
-	a.router.Use(func(c *gin.Context) {
-		// file-api has its own limit.
-		if c.FullPath() != "/api/files" {
-			c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, maxBody)
-		}
-	})
 	a.router.GET("/healthz", func(c *gin.Context) {
 		if err := a.db.Ping(c.Request.Context()); err != nil {
 			c.JSON(http.StatusServiceUnavailable, gin.H{"ok": false})
@@ -232,7 +246,7 @@ func (a *app) deleteUserData(ctx context.Context, user authapi.User) error {
 	if a.perms.Can(user.ID, "blog", "manage") {
 		return authapi.DeleteRefused("Take the writer role away first.")
 	}
-	return a.audit.DeleteUser(ctx, user.ID)
+	return errors.Join(a.users.Delete(ctx, user.ID), a.comments.DeleteUser(ctx, user.ID), a.audit.DeleteUser(ctx, user.ID))
 }
 
 // close [Private]: waits for open work and closes the database.

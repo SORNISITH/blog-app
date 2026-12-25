@@ -1,6 +1,6 @@
 # blog-app: A complete blog in one folder
 
-Start a new blog with one command. Posts in Markdown, images, tags, search, RSS, login and backups are connected in one Go program. Your own changes go in `blog.go` and `web/`.
+Start a new blog with one command. Posts in Markdown, images, tags, search, RSS, comments, newsletter, login and backups are connected in one Go program. Your own changes go in `blog.go` and `web/`.
 
 ## Configuration
 
@@ -35,6 +35,7 @@ make seed # in a second terminal: example posts
 | --- | --- |
 | `web/*.html` `web/blog.css` | pages and colors |
 | `blog.go` | posts, search, feed |
+| `talk.go` | comments, newsletter |
 | `app.go` | modules and their settings |
 
 Give a helper the role `writer` on `/admin/roles`: posts and images, not users.
@@ -60,7 +61,11 @@ Give a helper the role `writer` on `/admin/roles`: posts and images, not users.
 | `GET` | `/p/:slug` | one post |
 | `GET` | `/rss.xml` `/sitemap.xml` `/robots.txt` | feed and search engines |
 | `GET` `POST` | `/admin/posts` `/admin/posts/:id` | write posts, role `writer` |
+| `GET` `POST` | `/admin/comments` | comments to check, role `writer` |
+| `*` | `/api/comments` `/api/newsletter` | see the modules |
 | `GET` | `/login` `/register` `/account` `/admin/roles` | accounts and roles |
+| `GET` `PUT` | `/api/users/me` | details of the user: name, phone, photo; own fields in `app.go` |
+| `GET` | `/api/users` | all users, owner only |
 | `GET` | `/healthz` | `200`, or `503` when the database is down |
 
 ## Limits
@@ -70,5 +75,6 @@ Give a helper the role `writer` on `/admin/roles`: posts and images, not users.
 - `make backup` and the daily backup save the database, not the images.
 - A new address of a post breaks old links to it.
 - Deleting a post does not delete its images.
+- Comments are visible after a writer has checked them.
 - One server.
 - MinIO has the license AGPL-3.0; it runs as its own program and is not changed.

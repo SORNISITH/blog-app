@@ -18,7 +18,12 @@
 </header>
 <main id="main" tabindex="-1">{{end}}
 {{define "end"}}</main>
-<footer><a href="/rss.xml">RSS</a></footer>
+<footer>
+<form id="join"><label>New posts by email <input type="email" name="email" autocomplete="email" required></label><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button>Subscribe</button></form>
+<p role="status"></p>
+<a href="/rss.xml">RSS</a>
+</footer>
+<script src="/web/talk.js" defer></script>
 </body>
 </html>{{end}}
 {{define "turn"}}{{if or .Newer .Older}}<p class="turn">{{if .Newer}}<a href="{{.Newer}}">Newer posts</a>{{end}}{{if .Older}}<a class="older" href="{{.Older}}">Older posts</a>{{end}}</p>{{end}}{{end}}
