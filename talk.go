@@ -20,9 +20,9 @@ func topic(postID string) string { return "post:" + postID }
 
 // openTalk [Private]: starts the comments and the newsletter.
 func (a *app) openTalk() error {
-	db, dialect := a.db.DB, string(a.db.Dialect)
+	db, dialect := a.DB.DB, string(a.DB.Dialect)
 	a.comments = commentapi.New(commentapi.Config{
-		Router: a.router, Auth: a.auth, DB: db, Dialect: dialect,
+		Router: a.Router, Auth: a.Auth, DB: db, Dialect: dialect,
 		Check: func(ctx context.Context, _ authapi.User, c *commentapi.Comment) error {
 			post, err := a.one(ctx, "id", strings.TrimPrefix(c.Topic, "post:"))
 			if err != nil || !post.Published() || c.Topic != topic(post.ID) {
@@ -32,20 +32,20 @@ func (a *app) openTalk() error {
 		},
 	})
 	a.news = newsletterapi.New(newsletterapi.Config{
-		Router: a.router, DB: db, Dialect: dialect, URL: a.url, Brand: a.name,
+		Router: a.Router, DB: db, Dialect: dialect, URL: a.URL, Brand: a.Name,
 		Send: func(ctx context.Context, to, subject, text string) error {
-			return a.mail.Send(ctx, mailapi.Message{To: to, Subject: subject, Text: text})
+			return a.Mail.Send(ctx, mailapi.Message{To: to, Subject: subject, Text: text})
 		},
 	})
 	if err := errors.Join(a.comments.Init(), a.news.Init()); err != nil {
 		return err
 	}
-	a.jobs.Handle("news", a.newsJob)
-	a.jobs.Every("clean newsletter", 24*time.Hour, func(ctx context.Context) error {
+	a.Jobs.Handle("news", a.newsJob)
+	a.Jobs.Every("clean newsletter", 24*time.Hour, func(ctx context.Context) error {
 		_, err := a.news.Clean(ctx)
 		return err
 	})
-	admin := a.router.Group("/admin/comments", a.auth.RequireAuth(), a.perms.Require("blog", "manage"))
+	admin := a.Router.Group("/admin/comments", a.Auth.RequireAuth(), a.Perms.Require("blog", "manage"))
 	admin.GET("", a.adminComments)
 	admin.POST("/:id", a.checkComment)
 	return nil
@@ -66,10 +66,10 @@ func (a *app) newsJob(ctx context.Context, data []byte) error {
 	}
 	short, cancel := context.WithTimeout(ctx, 4*time.Minute)
 	defer cancel()
-	sent, err := a.news.Post(short, post.ID, post.Title, strings.TrimSpace(post.Title+"\n\n"+post.Summary)+"\n\n"+a.url+"/p/"+post.Slug)
+	sent, err := a.news.Post(short, post.ID, post.Title, strings.TrimSpace(post.Title+"\n\n"+post.Summary)+"\n\n"+a.URL+"/p/"+post.Slug)
 	if err != nil && sent > 0 {
 		// A long list needs more than one job, and only a job without progress counts as a try.
-		return a.jobs.Add(ctx, "news", post.ID)
+		return a.Jobs.Add(ctx, "news", post.ID)
 	}
 	return err
 }
@@ -81,7 +81,7 @@ func (a *app) sendNews(c *gin.Context) {
 		err = errPost
 	}
 	if err == nil {
-		err = a.jobs.Add(c.Request.Context(), "news", post.ID)
+		err = a.Jobs.Add(c.Request.Context(), "news", post.ID)
 	}
 	if err != nil {
 		a.fail(c, err)

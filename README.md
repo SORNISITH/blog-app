@@ -26,6 +26,8 @@ make seed # in a second terminal: example posts
 | `S3_*` | MinIO, Amazon S3 or Cloudflare R2; empty `S3_ENDPOINT` = folder in `DATA_DIR` | made by `make setup` |
 | `SMTP_*` | email server | log only; required online |
 | `ALERT_EMAIL` | gets app errors | off |
+| `PHONE_LOGIN` / `HUMAN_CHECK` | `true` = login by phone number, free with `TELEGRAM_BOT_TOKEN` / task for the browser before sign-up | off / on when online |
+| `WHATSAPP_*` `TELEGRAM_GATEWAY_TOKEN` | paid codes for the phone login | off |
 | `GOOGLE_*` `TELEGRAM_*` | login buttons | off |
 | `DOMAIN` | your domain | required online |
 
@@ -70,11 +72,11 @@ Give a helper the role `writer` on `/admin/roles`: posts and images, not users.
 
 ## Limits
 
-- Until the modules have a release: clone the modules from the `replace` lines in `go.mod` next to this folder.
+- Without the other modules next to this folder: `sed -i '/=> \.\.\//d' go.mod && go mod tidy`, then Go downloads the released versions.
 - HTML inside a post is not shown.
-- `make backup` and the daily backup save the database, not the images.
+- `make backup` saves the database. The daily backup also saves the images, the newest 7 days stay.
 - A new address of a post breaks old links to it.
-- Deleting a post does not delete its images.
+- Images that no post uses are deleted after 30 days.
 - Comments are visible after a writer has checked them.
 - One server.
 - MinIO has the license AGPL-3.0; it runs as its own program and is not changed.

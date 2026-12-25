@@ -9,6 +9,7 @@ import (
 	"encoding/xml"
 	"errors"
 	"fmt"
+	appkit "github.com/SORNISITH/app-kit"
 	"html/template"
 	"log/slog"
 	"net/http"
@@ -68,27 +69,27 @@ type Filter struct {
 
 // openBlog [Private]: creates the table and mounts the pages.
 func (a *app) openBlog(ctx context.Context) error {
-	if _, err := a.db.DB.ExecContext(ctx, "CREATE TABLE IF NOT EXISTS blog_posts (id VARCHAR(40) PRIMARY KEY, slug VARCHAR(191) NOT NULL UNIQUE, title VARCHAR(200) NOT NULL, summary VARCHAR(500) NOT NULL, body TEXT NOT NULL, image VARCHAR(1000) NOT NULL, tags VARCHAR(500) NOT NULL, published_at BIGINT NOT NULL, updated_at BIGINT NOT NULL)"); err != nil {
+	if _, err := a.DB.DB.ExecContext(ctx, "CREATE TABLE IF NOT EXISTS blog_posts (id VARCHAR(40) PRIMARY KEY, slug VARCHAR(191) NOT NULL UNIQUE, title VARCHAR(200) NOT NULL, summary VARCHAR(500) NOT NULL, body TEXT NOT NULL, image VARCHAR(1000) NOT NULL, tags VARCHAR(500) NOT NULL, published_at BIGINT NOT NULL, updated_at BIGINT NOT NULL)"); err != nil {
 		return fmt.Errorf("create blog_posts: %w", err)
 	}
-	a.search = searchapi.New(searchapi.Config{DB: a.db.DB, Dialect: string(a.db.Dialect), Table: "blog_posts", Title: "title", Fields: []string{"summary", "body"}, Where: "published_at > 0"})
+	a.search = searchapi.New(searchapi.Config{DB: a.DB.DB, Dialect: string(a.DB.Dialect), Table: "blog_posts", Title: "title", Fields: []string{"summary", "body"}, Where: "published_at > 0"})
 	if err := a.search.InitContext(ctx); err != nil {
 		return err
 	}
-	a.router.GET("/", a.home)
-	a.router.GET("/p/:slug", a.read)
-	a.router.GET("/rss.xml", a.rss)
-	a.router.GET("/sitemap.xml", a.sitemap)
-	a.router.GET("/robots.txt", func(c *gin.Context) {
-		c.String(http.StatusOK, "User-agent: *\nDisallow: /admin/\nSitemap: %s/sitemap.xml\n", a.url)
+	a.Router.GET("/", a.home)
+	a.Router.GET("/p/:slug", a.read)
+	a.Router.GET("/rss.xml", a.rss)
+	a.Router.GET("/sitemap.xml", a.sitemap)
+	a.Router.GET("/robots.txt", func(c *gin.Context) {
+		c.String(http.StatusOK, "User-agent: *\nDisallow: /admin/\nSitemap: %s/sitemap.xml\n", a.URL)
 	})
 	for _, name := range []string{"blog.css", "edit.js", "talk.js"} {
-		a.router.GET("/web/"+name, func(c *gin.Context) {
+		a.Router.GET("/web/"+name, func(c *gin.Context) {
 			c.Header("Cache-Control", "no-cache")
 			c.FileFromFS("web/"+name, http.FS(webFS))
 		})
 	}
-	admin := a.router.Group("/admin/posts", a.auth.RequireAuth(), a.perms.Require("blog", "manage"))
+	admin := a.Router.Group("/admin/posts", a.Auth.RequireAuth(), a.Perms.Require("blog", "manage"))
 	admin.GET("", a.adminPosts)
 	admin.GET("/:id", a.editPost)
 	admin.POST("/:id", a.savePost)
@@ -99,7 +100,7 @@ func (a *app) openBlog(ctx context.Context) error {
 
 // sql [Private]: changes ? to the placeholders of PostgreSQL.
 func (a *app) sql(query string) string {
-	if string(a.db.Dialect) != "postgres" {
+	if string(a.DB.Dialect) != "postgres" {
 		return query
 	}
 	for n := 1; strings.Contains(query, "?"); n++ {
@@ -110,7 +111,7 @@ func (a *app) sql(query string) string {
 
 // posts [Private]: reads posts with a WHERE text from this file.
 func (a *app) posts(ctx context.Context, where string, args ...any) ([]Post, error) {
-	rows, err := a.db.DB.QueryContext(ctx, a.sql("SELECT "+columns+" FROM blog_posts "+where), args...)
+	rows, err := a.DB.DB.QueryContext(ctx, a.sql("SELECT "+columns+" FROM blog_posts "+where), args...)
 	if err != nil {
 		return nil, err
 	}
@@ -236,10 +237,10 @@ func (a *app) save(ctx context.Context, p Post, publish bool) (Post, error) {
 	}
 	if p.ID == "" {
 		p.ID = strings.ToLower(rand.Text())
-		_, err := a.db.DB.ExecContext(ctx, a.sql("INSERT INTO blog_posts ("+columns+") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"), p.ID, p.Slug, p.Title, p.Summary, p.Body, p.Image, saved, published, now.UnixMilli())
+		_, err := a.DB.DB.ExecContext(ctx, a.sql("INSERT INTO blog_posts ("+columns+") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"), p.ID, p.Slug, p.Title, p.Summary, p.Body, p.Image, saved, published, now.UnixMilli())
 		return p, err
 	}
-	_, err := a.db.DB.ExecContext(ctx, a.sql("UPDATE blog_posts SET slug = ?, title = ?, summary = ?, body = ?, image = ?, tags = ?, published_at = ?, updated_at = ? WHERE id = ?"), p.Slug, p.Title, p.Summary, p.Body, p.Image, saved, published, now.UnixMilli(), p.ID)
+	_, err := a.DB.DB.ExecContext(ctx, a.sql("UPDATE blog_posts SET slug = ?, title = ?, summary = ?, body = ?, image = ?, tags = ?, published_at = ?, updated_at = ? WHERE id = ?"), p.Slug, p.Title, p.Summary, p.Body, p.Image, saved, published, now.UnixMilli(), p.ID)
 	return p, err
 }
 
@@ -271,10 +272,10 @@ func smallImage(link string) string {
 
 // show [Private]: writes a page with the values that every page needs.
 func (a *app) show(c *gin.Context, status int, name string, view gin.H) {
-	user, ok := a.auth.CurrentUser(c)
-	view["Blog"], view["About"], view["URL"] = a.name, envOr("BLOG_ABOUT", ""), a.url
-	view["Lang"], view["Theme"], view["CSS"] = envOr("BLOG_LANG", "en"), envOr("BLOG_THEME", "auto"), template.CSS(envOr("BLOG_CSS", ""))
-	view["User"], view["Writer"] = ok, ok && a.perms.Can(user.ID, "blog", "manage")
+	user, ok := a.Auth.CurrentUser(c)
+	view["Blog"], view["About"], view["URL"] = a.Name, appkit.EnvOr("BLOG_ABOUT", ""), a.URL
+	view["Lang"], view["Theme"], view["CSS"] = appkit.EnvOr("BLOG_LANG", "en"), appkit.EnvOr("BLOG_THEME", "auto"), template.CSS(appkit.EnvOr("BLOG_CSS", ""))
+	view["User"], view["Writer"] = ok, ok && a.Perms.Can(user.ID, "blog", "manage")
 	var page bytes.Buffer
 	if err := pages.ExecuteTemplate(&page, name, view); err != nil {
 		a.fail(c, err)
@@ -325,7 +326,7 @@ func (a *app) home(c *gin.Context) {
 	if page > 1 {
 		view["Newer"] = link(page - 1)
 	}
-	view["Posts"], view["Title"] = found, a.name
+	view["Posts"], view["Title"] = found, a.Name
 	a.show(c, http.StatusOK, "home.html", view)
 }
 
@@ -334,7 +335,7 @@ func (a *app) read(c *gin.Context) {
 	post, err := a.one(c.Request.Context(), "slug", c.Param("slug"))
 	if err == nil && !post.Published() {
 		// Only writers see a draft.
-		if user, ok := a.auth.CurrentUser(c); !ok || !a.perms.Can(user.ID, "blog", "manage") {
+		if user, ok := a.Auth.CurrentUser(c); !ok || !a.Perms.Can(user.ID, "blog", "manage") {
 			err = errPost
 		}
 	}
@@ -412,11 +413,11 @@ func (a *app) savePost(c *gin.Context) {
 
 // deletePost [Route]: POST /admin/posts/:id/delete
 func (a *app) deletePost(c *gin.Context) {
-	if _, err := a.db.DB.ExecContext(c.Request.Context(), a.sql("DELETE FROM blog_posts WHERE id = ?"), c.Param("id")); err != nil {
+	if _, err := a.DB.DB.ExecContext(c.Request.Context(), a.sql("DELETE FROM blog_posts WHERE id = ?"), c.Param("id")); err != nil {
 		a.fail(c, err)
 		return
 	}
-	if _, err := a.db.DB.ExecContext(c.Request.Context(), a.sql("DELETE FROM nz_comments WHERE topic = ?"), topic(c.Param("id"))); err != nil {
+	if _, err := a.DB.DB.ExecContext(c.Request.Context(), a.sql("DELETE FROM nz_comments WHERE topic = ?"), topic(c.Param("id"))); err != nil {
 		a.fail(c, err)
 		return
 	}
@@ -446,9 +447,9 @@ func (a *app) rss(c *gin.Context) {
 		Link    string    `xml:"channel>link"`
 		About   string    `xml:"channel>description"`
 		Items   []rssItem `xml:"channel>item"`
-	}{Version: "2.0", Title: a.name, Link: a.url, About: envOr("BLOG_ABOUT", a.name)}
+	}{Version: "2.0", Title: a.Name, Link: a.URL, About: appkit.EnvOr("BLOG_ABOUT", a.Name)}
 	for _, p := range found {
-		link := a.url + "/p/" + url.PathEscape(p.Slug)
+		link := a.URL + "/p/" + url.PathEscape(p.Slug)
 		feed.Items = append(feed.Items, rssItem{p.Title, link, link, p.PublishedAt.Format(time.RFC1123Z), p.Summary})
 	}
 	a.xml(c, "application/rss+xml; charset=utf-8", feed)
@@ -468,9 +469,9 @@ func (a *app) sitemap(c *gin.Context) {
 	all := struct {
 		XMLName xml.Name `xml:"http://www.sitemaps.org/schemas/sitemap/0.9 urlset"`
 		Links   []link   `xml:"url"`
-	}{Links: []link{{Loc: a.url + "/"}}}
+	}{Links: []link{{Loc: a.URL + "/"}}}
 	for _, p := range found {
-		all.Links = append(all.Links, link{a.url + "/p/" + url.PathEscape(p.Slug), p.UpdatedAt.Format(time.RFC3339)})
+		all.Links = append(all.Links, link{a.URL + "/p/" + url.PathEscape(p.Slug), p.UpdatedAt.Format(time.RFC3339)})
 	}
 	a.xml(c, "application/xml; charset=utf-8", all)
 }
@@ -485,8 +486,8 @@ func (a *app) xml(c *gin.Context, kind string, value any) {
 	c.Data(http.StatusOK, kind, append([]byte(xml.Header), text...))
 }
 
-// seed [Private]: adds example posts to an empty blog.
-func (a *app) seed(ctx context.Context) error {
+// Seed [Public]: adds example posts to an empty blog.
+func (a *app) Seed(ctx context.Context) error {
 	if found, _, err := a.list(ctx, Filter{Drafts: true}); err != nil || len(found) > 0 {
 		fmt.Println("the blog has posts already, nothing added")
 		return err

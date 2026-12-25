@@ -31,22 +31,16 @@ replace github.com/SORNISITH/mail-api => ../mail-api
 replace github.com/SORNISITH/search-api => ../search-api
 
 require (
-	github.com/SORNISITH/audit-api v0.0.0-00010101000000-000000000000
-	github.com/SORNISITH/auth-api v0.2.0
-	github.com/SORNISITH/auth-perm v0.0.0-00010101000000-000000000000
-	github.com/SORNISITH/auth-perm-ui v0.2.0
-	github.com/SORNISITH/auth-ui v0.2.0
-	github.com/SORNISITH/backup-api v0.0.0-00010101000000-000000000000
-	github.com/SORNISITH/comment-api v0.0.0-00010101000000-000000000000
-	github.com/SORNISITH/db-connector v0.2.0
-	github.com/SORNISITH/error-ui v0.0.0-00010101000000-000000000000
-	github.com/SORNISITH/file-api v0.0.0-00010101000000-000000000000
-	github.com/SORNISITH/guard-api v0.2.0
-	github.com/SORNISITH/job-api v0.0.0-00010101000000-000000000000
-	github.com/SORNISITH/mail-api v0.0.0-00010101000000-000000000000
-	github.com/SORNISITH/newsletter-api v0.0.0-00010101000000-000000000000
-	github.com/SORNISITH/search-api v0.0.0-00010101000000-000000000000
-	github.com/SORNISITH/user-api v0.1.0
+	github.com/SORNISITH/app-kit v0.1.0
+	github.com/SORNISITH/audit-api v0.1.0
+	github.com/SORNISITH/auth-api v0.4.1
+	github.com/SORNISITH/auth-perm v0.4.0
+	github.com/SORNISITH/comment-api v0.3.0
+	github.com/SORNISITH/file-api v0.4.0
+	github.com/SORNISITH/mail-api v0.3.0
+	github.com/SORNISITH/newsletter-api v0.1.0
+	github.com/SORNISITH/search-api v0.1.0
+	github.com/SORNISITH/user-api v0.2.1
 	github.com/gin-gonic/gin v1.12.0
 	github.com/yuin/goldmark v1.8.7
 )
@@ -54,8 +48,17 @@ require (
 require (
 	cloud.google.com/go/compute/metadata v0.10.0 // indirect
 	filippo.io/edwards25519 v1.2.0 // indirect
+	github.com/SORNISITH/auth-perm-ui v0.3.1 // indirect
+	github.com/SORNISITH/auth-ui v0.4.1 // indirect
+	github.com/SORNISITH/backup-api v0.2.0 // indirect
+	github.com/SORNISITH/db-connector v0.2.0 // indirect
 	github.com/SORNISITH/db-table v0.2.0 // indirect
-	github.com/SORNISITH/file-ui v0.1.0 // indirect
+	github.com/SORNISITH/error-ui v0.4.0 // indirect
+	github.com/SORNISITH/file-ui v0.2.1 // indirect
+	github.com/SORNISITH/guard-api v0.3.0 // indirect
+	github.com/SORNISITH/job-api v0.1.0 // indirect
+	github.com/SORNISITH/phone-api v0.1.0 // indirect
+	github.com/SORNISITH/telegram-api v0.1.0 // indirect
 	github.com/a-h/templ v0.3.1100 // indirect
 	github.com/bmatcuk/doublestar/v4 v4.6.1 // indirect
 	github.com/bytedance/gopkg v0.1.3 // indirect
@@ -123,3 +126,9 @@ replace github.com/SORNISITH/db-table => ../db-table
 replace github.com/SORNISITH/comment-api => ../comment-api
 
 replace github.com/SORNISITH/newsletter-api => ../newsletter-api
+
+replace github.com/SORNISITH/app-kit => ../app-kit
+
+replace github.com/SORNISITH/phone-api => ../phone-api
+
+replace github.com/SORNISITH/telegram-api => ../telegram-api
