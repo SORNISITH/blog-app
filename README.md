@@ -78,3 +78,12 @@ Give a helper the role `writer` on `/admin/roles`: posts and images, not users.
 - Comments are visible after a writer has checked them.
 - One server.
 - MinIO has the license AGPL-3.0; it runs as its own program and is not changed.
+
+## License
+
+| Use | Allowed |
+| --- | --- |
+| Learning, testing, private projects, schools, charities | yes: [PolyForm Noncommercial 1.0.0](LICENSE) |
+| Selling it, or using it for a business | only with a paid license: open an issue at <https://github.com/SORNISITH/blog-app/issues> |
+
+- The modules from `github.com/SORNISITH` in `go.mod` keep their own license.
