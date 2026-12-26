@@ -11,14 +11,14 @@
 </head>
 <body>
 <a class="skip" href="#main">Go to the content</a>
-<header>
-  <a class="name" href="/">{{.Blog}}</a>
-  <form role="search" action="/"><input type="search" name="q" value="{{.Query}}" placeholder="Search" aria-label="Search"></form>
-  <nav>{{if .Writer}}<a href="/admin/posts">Write</a>{{end}}{{if .User}}<a href="/account">Account</a><form method="post" action="/api/logout"><button class="link">Sign out</button></form>{{else}}<a href="/login">Sign in</a>{{end}}</nav>
+<header part="navigation">
+  <a part="nav-logo" class="name" href="/">{{.Blog}}</a>
+  <form part="nav-search" role="search" action="/"><input type="search" name="q" value="{{.Query}}" placeholder="Search" aria-label="Search"></form>
+  <nav part="nav-links">{{if .Writer}}<a href="/admin/posts">Write</a>{{end}}{{if .User}}<a href="/account">Account</a><form method="post" action="/api/logout"><button class="link">Sign out</button></form>{{else}}<a href="/login">Sign in</a>{{end}}</nav>
 </header>
 <main id="main" tabindex="-1">{{end}}
 {{define "end"}}</main>
-<footer>
+<footer part="footer">
 <form id="join"><label>New posts by email <input type="email" name="email" autocomplete="email" required></label><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><button>Subscribe</button></form>
 <p role="status"></p>
 <a href="/rss.xml">RSS</a>
