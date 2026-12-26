@@ -31,7 +31,7 @@ replace github.com/SORNISITH/mail-api => ../mail-api
 replace github.com/SORNISITH/search-api => ../search-api
 
 require (
-	github.com/SORNISITH/app-kit v0.4.2
+	github.com/SORNISITH/app-kit v0.5.0
 	github.com/SORNISITH/audit-api v0.1.1
 	github.com/SORNISITH/auth-api v0.5.0
 	github.com/SORNISITH/auth-perm v0.4.1
