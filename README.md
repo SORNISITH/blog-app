@@ -6,6 +6,7 @@ Start a new blog with one command. Posts in Markdown, images, tags, search, RSS,
 
 ```bash
 git clone https://github.com/SORNISITH/blog-app my-blog && cd my-blog
+grep -v '^replace ' go.mod > go.tmp && mv go.tmp go.mod && go mod tidy # download the modules
 make run  # http://localhost:8080
 make seed # in a second terminal: example posts
 ```
