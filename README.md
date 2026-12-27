@@ -27,7 +27,7 @@ make seed # in a second terminal: example posts
 | Variable | Purpose | Default |
 | --- | --- | --- |
 | `APP_NAME` / `BLOG_ABOUT` | name / one sentence on the first page | `My blog` |
-| `TZ` | time of your country, for dates in emails and on invoices | `Asia/Phnom_Penh` |
+| `TZ` | time of your country, for dates in emails | `Asia/Phnom_Penh` |
 | `ADMIN_EMAILS` / `ADMIN_PASSWORD` | owner account, change it before the first start | `owner@example.com` / random |
 | `BLOG_LANG` | language of the posts | `en` |
 | `BLOG_THEME` / `BLOG_CSS` | `auto` `light` `dark` / `:root{--primary:#a30}` | `auto` / none |
@@ -82,7 +82,6 @@ Give a helper the role `writer` on `/admin/roles`: posts and images, not users.
 
 ## Limits
 
-- Without the other modules next to this folder: `sed -i '/=> \.\.\//d' go.mod && go mod tidy`, then Go downloads the released versions.
 - HTML inside a post is not shown.
 - `make backup` saves the database. The daily backup also saves the images, the newest 7 days stay.
 - Copy in another place: set `BACKUP_S3_*` and `BACKUP_PASSWORD` in `.env`. Read a copy: `openssl enc -d -aes-256-cbc -pbkdf2 -pass env:BACKUP_PASSWORD -in x.sql.gz.enc -out backups/x.sql.gz`, then `make restore`.
