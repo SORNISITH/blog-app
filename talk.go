@@ -21,7 +21,7 @@ func topic(postID string) string { return "post:" + postID }
 // openTalk [Private]: starts the comments and the newsletter.
 func (a *app) openTalk() error {
 	db, dialect := a.DB.DB, string(a.DB.Dialect)
-	a.comments = commentapi.New(commentapi.Config{
+	comments := commentapi.Config{
 		Router: a.Router, Auth: a.Auth, DB: db, Dialect: dialect,
 		Check: func(ctx context.Context, _ authapi.User, c *commentapi.Comment) error {
 			post, err := a.one(ctx, "id", strings.TrimPrefix(c.Topic, "post:"))
@@ -30,13 +30,20 @@ func (a *app) openTalk() error {
 			}
 			return nil
 		},
-	})
-	a.news = newsletterapi.New(newsletterapi.Config{
+	}
+	news := newsletterapi.Config{
 		Router: a.Router, DB: db, Dialect: dialect, URL: a.URL, Brand: a.Name,
 		Send: func(ctx context.Context, to, subject, text string) error {
 			return a.Mail.Send(ctx, mailapi.Message{To: to, Subject: subject, Text: text})
 		},
-	})
+	}
+	if err := errors.Join(
+		a.Settings.Read("comment-api", &comments, "Open", "MaxLength", "MaxPerHour"),
+		a.Settings.Read("newsletter-api", &news, "Brand", "ConfirmText"),
+	); err != nil {
+		return err
+	}
+	a.comments, a.news = commentapi.New(comments), newsletterapi.New(news)
 	if err := errors.Join(a.comments.Init(), a.news.Init()); err != nil {
 		return err
 	}

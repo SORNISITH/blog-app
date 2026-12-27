@@ -15,6 +15,11 @@ make seed # in a second terminal: example posts
 - `make run` starts PostgreSQL and MinIO, and makes `.env` with new passwords when it is missing.
 - Owner login: `ADMIN_EMAILS` and `ADMIN_PASSWORD` in `.env`, then **Write**.
 
+### Change a setting
+
+- `app.config`, or http://localhost:8080/settings-dev: titles, limits and more, then start the app again.
+- `make check`: says what is wrong in `app.config` and missing in `.env` before you go online.
+
 ### Config
 
 | Variable | Purpose | Default |

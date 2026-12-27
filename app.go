@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	_ "embed"
 	"errors"
 	"log/slog"
 	"net/http"
@@ -19,6 +20,9 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+//go:embed app.config
+var settingsFile []byte
+
 // app [Private]: the connected modules.
 type app struct {
 	*appkit.Kit
@@ -35,7 +39,7 @@ func newApp() (*app, error) {
 	a := &app{}
 	var err error
 	if a.Kit, err = appkit.New(appkit.Config{
-		Name: "My blog", Welcome: "/", OnDelete: a.deleteUserData,
+		Name: "My blog", Welcome: "/", OnDelete: a.deleteUserData, Settings: settingsFile,
 		Roles: []authperm.Role{{Name: "writer", Description: "Posts of the blog", Permissions: []authperm.Permission{{Object: "blog", Action: "manage"}}}},
 		OnLogin: func(c *gin.Context, user authapi.User) {
 			a.audit.LogUser(c, user, "login", "", nil)
@@ -70,7 +74,11 @@ func (a *app) connect(ctx context.Context) error {
 			a.Perms.Require("blog", "manage")(c)
 		}
 	})
-	a.files = fileapi.New(fileapi.Config{Router: uploads, Auth: a.Auth, DB: db, Dialect: dialect, Store: a.Store, MaxFiles: 100_000, DisableUI: true, Pages: webFS, Keep: appkit.EnvOr("BLOG_CSS", "")})
+	files := fileapi.Config{Router: uploads, Auth: a.Auth, DB: db, Dialect: dialect, Store: a.Store, MaxFiles: 100_000, DisableUI: true, Pages: webFS, Keep: appkit.EnvOr("BLOG_CSS", "")}
+	if err := a.Settings.Read("file-api", &files, "MaxSize", "MaxFiles"); err != nil {
+		return err
+	}
+	a.files = fileapi.New(files)
 	if err := a.files.Init(); err != nil {
 		return err
 	}

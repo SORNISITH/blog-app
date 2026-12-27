@@ -4,7 +4,7 @@ COMPOSE := docker compose
 FILE ?= $(lastword $(sort $(wildcard backups/*.sql.gz)))
 
 .DEFAULT_GOAL := help
-.PHONY: help setup services run dev seed test stop psql backup restore deploy logs
+.PHONY: help setup services run dev seed test check stop psql backup restore deploy logs
 
 help: ## show the commands
 	@grep -E '^[a-z]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  make %-10s %s\n", $$1, $$2}'
@@ -28,7 +28,7 @@ dev: services ## like run, and starts again after every change, also in the modu
 	while :; do \
 		touch data/dev.built; \
 		if go build -o data/dev.app .; then [ -z "$$app" ] || { kill $$app; wait $$app; }; ./data/dev.app & app=$$!; fi; \
-		until [ -n "$$(find . $$folders \( -name .git -o -name data -o -name vendor -o -name node_modules \) -prune -o -type f -newer data/dev.built \( -name '*.go' -o -name '*.html' -o -name '*.css' -o -name '*.js' -o -name '*.json' -o -name '*.md' -o -name '*.svg' -o -name go.mod -o -name .env \) -print -quit)" ]; do sleep 1; done; \
+		until [ -n "$$(find . $$folders \( -name .git -o -name data -o -name vendor -o -name node_modules \) -prune -o -type f -newer data/dev.built \( -name '*.go' -o -name '*.html' -o -name '*.css' -o -name '*.js' -o -name '*.json' -o -name '*.md' -o -name '*.svg' -o -name go.mod -o -name app.config -o -name .env \) -print -quit)" ]; do sleep 1; done; \
 	done
 
 seed: services ## add example posts to an empty blog
@@ -36,6 +36,9 @@ seed: services ## add example posts to an empty blog
 
 test: ## check the code
 	go vet ./... && go test ./...
+
+check: services ## find mistakes in app.config and .env before you go online
+	@go run . check
 
 stop: ## stop everything, the data stays
 	$(COMPOSE) --profile online stop

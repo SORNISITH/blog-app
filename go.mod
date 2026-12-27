@@ -31,7 +31,7 @@ replace github.com/SORNISITH/mail-api => ../mail-api
 replace github.com/SORNISITH/search-api => ../search-api
 
 require (
-	github.com/SORNISITH/app-kit v0.7.0
+	github.com/SORNISITH/app-kit v0.8.0
 	github.com/SORNISITH/audit-api v0.1.1
 	github.com/SORNISITH/auth-api v0.6.0
 	github.com/SORNISITH/auth-perm v0.4.1
@@ -58,6 +58,7 @@ require (
 	github.com/SORNISITH/guard-api v0.3.1 // indirect
 	github.com/SORNISITH/job-api v0.1.0 // indirect
 	github.com/SORNISITH/phone-api v0.1.3 // indirect
+	github.com/SORNISITH/settings-api v0.2.0 // indirect
 	github.com/SORNISITH/telegram-api v0.1.1 // indirect
 	github.com/a-h/templ v0.3.1100 // indirect
 	github.com/bmatcuk/doublestar/v4 v4.6.1 // indirect
@@ -132,3 +133,5 @@ replace github.com/SORNISITH/app-kit => ../app-kit
 replace github.com/SORNISITH/phone-api => ../phone-api
 
 replace github.com/SORNISITH/telegram-api => ../telegram-api
+
+replace github.com/SORNISITH/settings-api => ../settings-api
