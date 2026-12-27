@@ -47,6 +47,7 @@ Give a helper the role `writer` on `/admin/roles`: posts and images, not users.
 | Command | Does |
 | --- | --- |
 | `make run` | starts everything |
+| `make dev` | like `make run`, and starts again after every change, also in the modules |
 | `make seed` | example posts, only in an empty blog |
 | `make test` | checks the code |
 | `make stop` | stops everything, the data stays |
@@ -75,6 +76,7 @@ Give a helper the role `writer` on `/admin/roles`: posts and images, not users.
 - Without the other modules next to this folder: `sed -i '/=> \.\.\//d' go.mod && go mod tidy`, then Go downloads the released versions.
 - HTML inside a post is not shown.
 - `make backup` saves the database. The daily backup also saves the images, the newest 7 days stay.
+- Copy in another place: set `BACKUP_S3_*` and `BACKUP_PASSWORD` in `.env`. Read a copy: `openssl enc -d -aes-256-cbc -pbkdf2 -pass env:BACKUP_PASSWORD -in x.sql.gz.enc -out backups/x.sql.gz`, then `make restore`.
 - A new address of a post breaks old links to it.
 - Images that no post uses are deleted after 30 days.
 - Comments are visible after a writer has checked them.

@@ -1,8 +1,10 @@
+# The modules of now, also when an old vendor folder is here
+export GOFLAGS := -mod=readonly
 COMPOSE := docker compose
 FILE ?= $(lastword $(sort $(wildcard backups/*.sql.gz)))
 
 .DEFAULT_GOAL := help
-.PHONY: help setup services run seed test stop psql backup restore deploy logs
+.PHONY: help setup services run dev seed test stop psql backup restore deploy logs
 
 help: ## show the commands
 	@grep -E '^[a-z]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  make %-10s %s\n", $$1, $$2}'
@@ -19,6 +21,15 @@ services: .env ## start PostgreSQL and MinIO
 
 run: services ## start the blog on http://localhost:8080
 	go run .
+
+dev: services ## like run, and starts again after every change, also in the modules
+	@mkdir -p data; app=; trap 'kill $$app 2>/dev/null; exit 0' INT TERM; \
+	folders=$$(go list -m -f '{{if .Replace}}{{.Replace.Dir}}{{end}}' all) || exit 1; \
+	while :; do \
+		touch data/dev.built; \
+		if go build -o data/dev.app .; then [ -z "$$app" ] || { kill $$app; wait $$app; }; ./data/dev.app & app=$$!; fi; \
+		until [ -n "$$(find . $$folders \( -name .git -o -name data -o -name vendor -o -name node_modules \) -prune -o -type f -newer data/dev.built \( -name '*.go' -o -name '*.html' -o -name '*.css' -o -name '*.js' -o -name '*.json' -o -name '*.md' -o -name '*.svg' -o -name go.mod -o -name .env \) -print -quit)" ]; do sleep 1; done; \
+	done
 
 seed: services ## add example posts to an empty blog
 	go run . seed
