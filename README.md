@@ -18,6 +18,8 @@ make seed # in a second terminal: example posts
 ### Change a setting
 
 - `app.config`, or http://localhost:8080/settings-dev: titles, limits and more, then start the app again.
+- `make settings`: shows every setting for `app.config`, its value now and what it does.
+- Another value online: `{"online": {"file-api": {"MaxFiles": 500}}}` in `app.config`.
 - `make check`: says what is wrong in `app.config` and missing in `.env` before you go online.
 
 ### Config

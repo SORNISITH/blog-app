@@ -4,7 +4,7 @@ COMPOSE := docker compose
 FILE ?= $(lastword $(sort $(wildcard backups/*.sql.gz)))
 
 .DEFAULT_GOAL := help
-.PHONY: help setup services run dev seed test check stop psql backup restore deploy logs
+.PHONY: help setup services run dev seed test check settings stop psql backup restore deploy logs
 
 help: ## show the commands
 	@grep -E '^[a-z]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  make %-10s %s\n", $$1, $$2}'
@@ -36,6 +36,9 @@ seed: services ## add example posts to an empty blog
 
 test: ## check the code
 	go vet ./... && go test ./...
+
+settings: .env ## show every setting for app.config
+	@go run . settings
 
 check: services ## find mistakes in app.config and .env before you go online
 	@go run . check
