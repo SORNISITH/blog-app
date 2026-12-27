@@ -10,16 +10,16 @@ import (
 	"errors"
 	"fmt"
 	appkit "github.com/SORNISITH/app-kit"
+	"github.com/SORNISITH/db-table"
+	"github.com/SORNISITH/kit"
 	"html/template"
 	"log/slog"
 	"net/http"
 	"net/url"
-	"regexp"
 	"slices"
 	"strconv"
 	"strings"
 	"time"
-	"unicode"
 
 	searchapi "github.com/SORNISITH/search-api"
 	"github.com/gin-gonic/gin"
@@ -42,7 +42,6 @@ var (
 	}).ParseFS(webFS, "web/*.html"))
 	// Raw HTML in a post is not shown, so a writer cannot add scripts.
 	markdown = goldmark.New(goldmark.WithExtensions(extension.GFM))
-	badSlug  = regexp.MustCompile(`-{2,}`)
 	errPost  = errors.New("post not found")
 )
 
@@ -99,15 +98,7 @@ func (a *app) openBlog(ctx context.Context) error {
 }
 
 // sql [Private]: changes ? to the placeholders of PostgreSQL.
-func (a *app) sql(query string) string {
-	if string(a.DB.Dialect) != "postgres" {
-		return query
-	}
-	for n := 1; strings.Contains(query, "?"); n++ {
-		query = strings.Replace(query, "?", "$"+strconv.Itoa(n), 1)
-	}
-	return query
-}
+func (a *app) sql(query string) string { return dbtable.SQL(string(a.DB.Dialect), query) }
 
 // posts [Private]: reads posts with a WHERE text from this file.
 func (a *app) posts(ctx context.Context, where string, args ...any) ([]Post, error) {
@@ -143,7 +134,7 @@ func (a *app) list(ctx context.Context, f Filter) ([]Post, bool, error) {
 	if f.Tag != "" {
 		// Tags are saved as ,go,web, and hold no signs with a meaning in LIKE.
 		where += " AND tags LIKE ?"
-		args = append(args, "%,"+slugify(f.Tag)+",%")
+		args = append(args, "%,"+kit.Slug(f.Tag)+",%")
 	}
 	order := " ORDER BY published_at DESC, id"
 	if f.Drafts {
@@ -199,15 +190,15 @@ func (a *app) save(ctx context.Context, p Post, publish bool) (Post, error) {
 	if p.Title == "" {
 		return p, badPost("Write a title.")
 	}
-	if p.Slug = slugify(p.Slug); p.Slug == "" {
-		p.Slug = slugify(p.Title)
+	if p.Slug = kit.Slug(p.Slug); p.Slug == "" {
+		p.Slug = kit.Slug(p.Title)
 	}
 	if p.Slug == "" {
 		p.Slug = strings.ToLower(rand.Text()[:10])
 	}
 	tags := []string{}
 	for _, tag := range p.Tags {
-		if tag = slugify(tag); tag != "" && !slices.Contains(tags, tag) {
+		if tag = kit.Slug(tag); tag != "" && !slices.Contains(tags, tag) {
 			tags = append(tags, tag)
 		}
 	}
@@ -249,18 +240,6 @@ type badPost string
 
 // Error [Public]: returns the message.
 func (e badPost) Error() string { return string(e) }
-
-// slugify [Private]: makes a text ready for a link, Khmer letters stay.
-func slugify(text string) string {
-	text = strings.Map(func(r rune) rune {
-		if unicode.IsLetter(r) || unicode.IsMark(r) || unicode.IsDigit(r) {
-			return unicode.ToLower(r)
-		}
-		return '-'
-	}, text)
-	letters := []rune(strings.Trim(badSlug.ReplaceAllString(text, "-"), "-"))
-	return strings.Trim(string(letters[:min(len(letters), 100)]), "-")
-}
 
 // smallImage [Private]: returns the link of a small image from file-api.
 func smallImage(link string) string {
