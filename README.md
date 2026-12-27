@@ -27,6 +27,7 @@ make seed # in a second terminal: example posts
 | Variable | Purpose | Default |
 | --- | --- | --- |
 | `APP_NAME` / `BLOG_ABOUT` | name / one sentence on the first page | `My blog` |
+| `TZ` | time of your country, for dates in emails and on invoices | `Asia/Phnom_Penh` |
 | `ADMIN_EMAILS` / `ADMIN_PASSWORD` | owner account, change it before the first start | `owner@example.com` / random |
 | `BLOG_LANG` | language of the posts | `en` |
 | `BLOG_THEME` / `BLOG_CSS` | `auto` `light` `dark` / `:root{--primary:#a30}` | `auto` / none |
