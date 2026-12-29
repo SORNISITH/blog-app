@@ -24,7 +24,8 @@ run: services ## start the blog on http://localhost:8080
 
 dev: services ## like run, and starts again after every change, also in the modules
 	@mkdir -p data; app=; trap 'kill $$app 2>/dev/null; exit 0' INT TERM; \
-	folders=$$(go list -m -f '{{if .Replace}}{{.Replace.Dir}}{{end}}' all) || exit 1; \
+	cache=$$(go env GOMODCACHE); here=$$(pwd); \
+	folders=$$(go list -m -f '{{if .Replace}}{{.Replace.Dir}}{{else if .Dir}}{{.Dir}}{{end}}' all | grep -vE "^($$here|$$cache)$$" || true); \
 	while :; do \
 		touch data/dev.built; \
 		if go build -o data/dev.app .; then [ -z "$$app" ] || { kill $$app; wait $$app; }; ./data/dev.app & app=$$!; fi; \

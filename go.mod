@@ -2,49 +2,19 @@ module github.com/SORNISITH/blog-app
 
 go 1.27.5
 
-replace github.com/SORNISITH/audit-api => ../audit-api
-
-replace github.com/SORNISITH/auth-api => ../auth-api
-
-replace github.com/SORNISITH/auth-perm => ../auth-perm
-
-replace github.com/SORNISITH/auth-perm-ui => ../auth-perm-ui
-
-replace github.com/SORNISITH/monitor-api => ../monitor-api
-
-replace github.com/SORNISITH/auth-ui => ../auth-ui
-
-replace github.com/SORNISITH/backup-api => ../backup-api
-
-replace github.com/SORNISITH/db-connector => ../db-connector
-
-replace github.com/SORNISITH/error-ui => ../error-ui
-
-replace github.com/SORNISITH/file-api => ../file-api
-
-replace github.com/SORNISITH/file-ui => ../file-ui
-
-replace github.com/SORNISITH/guard-api => ../guard-api
-
-replace github.com/SORNISITH/job-api => ../job-api
-
-replace github.com/SORNISITH/mail-api => ../mail-api
-
-replace github.com/SORNISITH/search-api => ../search-api
-
 require (
 	github.com/SORNISITH/app-kit v0.13.2
 	github.com/SORNISITH/audit-api v0.1.1
 	github.com/SORNISITH/auth-api v0.7.0
 	github.com/SORNISITH/auth-perm v0.4.2
-	github.com/SORNISITH/comment-api v0.3.2
+	github.com/SORNISITH/comment-api v0.3.4
 	github.com/SORNISITH/db-table v0.5.0
 	github.com/SORNISITH/file-api v0.6.1
 	github.com/SORNISITH/kit v0.2.0
 	github.com/SORNISITH/mail-api v0.3.0
-	github.com/SORNISITH/newsletter-api v0.1.2
+	github.com/SORNISITH/newsletter-api v0.1.3
 	github.com/SORNISITH/search-api v0.1.1
-	github.com/SORNISITH/user-api v0.3.0
+	github.com/SORNISITH/user-api v0.3.1
 	github.com/gin-gonic/gin v1.12.0
 	github.com/yuin/goldmark v1.8.7
 )
@@ -125,23 +95,3 @@ require (
 	modernc.org/memory v1.12.1 // indirect
 	modernc.org/sqlite v1.64.0 // indirect
 )
-
-replace github.com/SORNISITH/user-api => ../user-api
-
-replace github.com/SORNISITH/db-table => ../db-table
-
-replace github.com/SORNISITH/comment-api => ../comment-api
-
-replace github.com/SORNISITH/newsletter-api => ../newsletter-api
-
-replace github.com/SORNISITH/app-kit => ../app-kit
-
-replace github.com/SORNISITH/phone-api => ../phone-api
-
-replace github.com/SORNISITH/telegram-api => ../telegram-api
-
-replace github.com/SORNISITH/settings-api => ../settings-api
-
-replace github.com/SORNISITH/kit => ../kit
-
-replace github.com/SORNISITH/dev-ui => ../dev-ui
