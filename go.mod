@@ -23,7 +23,7 @@ require (
 	cloud.google.com/go/compute/metadata v0.10.0 // indirect
 	filippo.io/edwards25519 v1.2.0 // indirect
 	github.com/SORNISITH/auth-perm-ui v0.3.3 // indirect
-	github.com/SORNISITH/auth-ui v0.5.1 // indirect
+	github.com/SORNISITH/auth-ui v0.5.2 // indirect
 	github.com/SORNISITH/backup-api v0.4.1 // indirect
 	github.com/SORNISITH/component-ui v0.1.0 // indirect
 	github.com/SORNISITH/db-connector v0.2.0 // indirect
