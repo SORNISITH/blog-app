@@ -5,7 +5,7 @@ go 1.27.5
 require (
 	github.com/SORNISITH/app-kit v0.16.0
 	github.com/SORNISITH/audit-api v0.1.1
-	github.com/SORNISITH/auth-api v0.7.1
+	github.com/SORNISITH/auth-api v0.7.2
 	github.com/SORNISITH/auth-perm v0.4.2
 	github.com/SORNISITH/comment-api v0.5.0
 	github.com/SORNISITH/db-table v0.5.0
