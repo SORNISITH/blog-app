@@ -9,7 +9,7 @@ require (
 	github.com/SORNISITH/auth-perm v0.4.2
 	github.com/SORNISITH/comment-api v0.5.0
 	github.com/SORNISITH/db-table v0.5.0
-	github.com/SORNISITH/file-api v0.7.0
+	github.com/SORNISITH/file-api v0.8.0
 	github.com/SORNISITH/kit v0.2.0
 	github.com/SORNISITH/mail-api v0.3.0
 	github.com/SORNISITH/newsletter-api v0.1.3

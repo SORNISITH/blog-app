@@ -28,8 +28,8 @@ github.com/SORNISITH/dev-ui v0.2.0 h1:qmJ2QSqVtkw33D6XavdkOB5Mtc1CoYuuyj8hXwMtls
 github.com/SORNISITH/dev-ui v0.2.0/go.mod h1:5P1GbWSJSncEFUc6u5EmhmFPgUMu3IEkRz0WyT47Dzg=
 github.com/SORNISITH/error-ui v0.4.1 h1:9W1RV1aFnnZqB0oWKTomF6g/a02JHASfH3W+7AZQ1Dk=
 github.com/SORNISITH/error-ui v0.4.1/go.mod h1:nao/7vI3+Fv/8D8KsZm+eQZIVOGCMpAn1Hgj1E+Zx0U=
-github.com/SORNISITH/file-api v0.7.0 h1:VmWTIFHht8bwpAESNBxCvvK3n524NEDNPRTzbOi9K4U=
-github.com/SORNISITH/file-api v0.7.0/go.mod h1:SSZXA1DU+rLqibv/TXXnnjHqAmPUFv+wj7aY2I315HQ=
+github.com/SORNISITH/file-api v0.8.0 h1:EbUz/UZ9F18Ga4tDKqTXdPKtC8M0Qvf40FS4ech6/w0=
+github.com/SORNISITH/file-api v0.8.0/go.mod h1:SSZXA1DU+rLqibv/TXXnnjHqAmPUFv+wj7aY2I315HQ=
 github.com/SORNISITH/file-ui v0.2.2 h1:+xQnMLNdWGK0nsAarGLQpyaOKE80ugd//0E/vy0sU/8=
 github.com/SORNISITH/file-ui v0.2.2/go.mod h1:bISti33iy5sF+PflxZJ1DQV8tb4qMclhCL+t+X5Qaa0=
 github.com/SORNISITH/guard-api v0.5.0 h1:z5zf7gvfo4bvSbknWzLcE2RAvrMkeBYJL8k7EatqhQ0=
