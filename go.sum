@@ -2,8 +2,8 @@ cloud.google.com/go/compute/metadata v0.10.0 h1:pyKMUQSwchgkIBBJGdILqQbs/BNJXqwS
 cloud.google.com/go/compute/metadata v0.10.0/go.mod h1:rGFHRrIif570kSibjFTMbt6/4/tzgJWFGI/HVol4GIk=
 filippo.io/edwards25519 v1.2.0 h1:crnVqOiS4jqYleHd9vaKZ+HKtHfllngJIiOpNpoJsjo=
 filippo.io/edwards25519 v1.2.0/go.mod h1:xzAOLCNug/yB62zG1bQ8uziwrIqIuxhctzJT18Q77mc=
-github.com/SORNISITH/app-kit v0.14.0 h1:mqLftzhY+qT4aceMHngWkV/nsECniwImcgZGtUViDp4=
-github.com/SORNISITH/app-kit v0.14.0/go.mod h1:l0VhZsONq6kb8/LpgRyyE+Ii/YjRJ6udxqmx9EAI5j4=
+github.com/SORNISITH/app-kit v0.15.0 h1:m47N+YA+9V1DjP9ONhhpGMLM8iAY19oOMOdA8ceQuQ0=
+github.com/SORNISITH/app-kit v0.15.0/go.mod h1:l0VhZsONq6kb8/LpgRyyE+Ii/YjRJ6udxqmx9EAI5j4=
 github.com/SORNISITH/audit-api v0.1.1 h1:sSaIBf/3o4ieYYGUYJ5QSJFbuIsZqx0JI2XHrBCGcVE=
 github.com/SORNISITH/audit-api v0.1.1/go.mod h1:6mBsYDcyOXr+RMKGKPU/5FyngOFI2TZLSCr822psKZ4=
 github.com/SORNISITH/auth-api v0.7.1 h1:p+JgXNaAooznoWj31+UzrZSV+a7If4qZyvn4oo+B1ao=
