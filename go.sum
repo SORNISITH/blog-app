@@ -12,12 +12,12 @@ github.com/SORNISITH/auth-perm v0.4.2 h1:j+Xm7kXcu99pc1cRO+6HhJHMzIuoPcz2c5LoK7s
 github.com/SORNISITH/auth-perm v0.4.2/go.mod h1:pGUdUzlJRezDmnRvR09NFsAiizVB0PtyJoUOaQq0Kd8=
 github.com/SORNISITH/auth-perm-ui v0.3.3 h1:4xRUDSIk2t2DLDPCQjmE6pSEHNM1pJm3DD6kA3FQokk=
 github.com/SORNISITH/auth-perm-ui v0.3.3/go.mod h1:HbwekynwHPk1yzTZM0w3nYuZgzRvZqn0gQzgC+oBGe8=
-github.com/SORNISITH/auth-ui v0.5.2 h1:9NvYJYsbnqSDVJ44ggXoWPocWMDm3D7HmOXw4LY9XKs=
-github.com/SORNISITH/auth-ui v0.5.2/go.mod h1:2SBOiH9jcDHjsbBcMf31GcqjKRUa9pv1cDMQveV0r9U=
+github.com/SORNISITH/auth-ui v0.5.3 h1:eJCUvFVzvJXEHU/xZeiDv/JpTnJxyG7mOBtYABMTa/M=
+github.com/SORNISITH/auth-ui v0.5.3/go.mod h1:2SBOiH9jcDHjsbBcMf31GcqjKRUa9pv1cDMQveV0r9U=
 github.com/SORNISITH/backup-api v0.4.1 h1:YfAWGEvwlY+U530IrXWo5jypcs1BIW487P61fQiDaL0=
 github.com/SORNISITH/backup-api v0.4.1/go.mod h1:KpM0qxduGjVWPNvBtFQ/7/7ierATeydJSPaDHmTS5Ss=
-github.com/SORNISITH/comment-api v0.4.1 h1:ZOJWKfk7jxP5K9V+kUdkVyUzE5dJrbzxijfni6Njgx8=
-github.com/SORNISITH/comment-api v0.4.1/go.mod h1:TxtvXkAzYypEM86aOw6xM/UhQ44+y+7RTfwsrdruSsM=
+github.com/SORNISITH/comment-api v0.5.0 h1:ebsNRoC1DPsTIs5kxzRphrZAkkrxZ0scbACzKJYPNwo=
+github.com/SORNISITH/comment-api v0.5.0/go.mod h1:TxtvXkAzYypEM86aOw6xM/UhQ44+y+7RTfwsrdruSsM=
 github.com/SORNISITH/component-ui v0.1.0 h1:0Ffv/f9CGexMWnxomGOHi2nS3mRwE0oK1rvv8vuGUoM=
 github.com/SORNISITH/component-ui v0.1.0/go.mod h1:+9L6VHJ8X4fS+lIPT+7UctorKqmQ2wuU4Ox+lwKQe18=
 github.com/SORNISITH/db-connector v0.2.0 h1:AwHoXniZHkw+p0D6egIVaPM2m1av9WC11Q0UKDMoY6o=
