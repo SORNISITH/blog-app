@@ -2,8 +2,8 @@ cloud.google.com/go/compute/metadata v0.10.0 h1:pyKMUQSwchgkIBBJGdILqQbs/BNJXqwS
 cloud.google.com/go/compute/metadata v0.10.0/go.mod h1:rGFHRrIif570kSibjFTMbt6/4/tzgJWFGI/HVol4GIk=
 filippo.io/edwards25519 v1.2.0 h1:crnVqOiS4jqYleHd9vaKZ+HKtHfllngJIiOpNpoJsjo=
 filippo.io/edwards25519 v1.2.0/go.mod h1:xzAOLCNug/yB62zG1bQ8uziwrIqIuxhctzJT18Q77mc=
-github.com/SORNISITH/app-kit v0.15.0 h1:m47N+YA+9V1DjP9ONhhpGMLM8iAY19oOMOdA8ceQuQ0=
-github.com/SORNISITH/app-kit v0.15.0/go.mod h1:l0VhZsONq6kb8/LpgRyyE+Ii/YjRJ6udxqmx9EAI5j4=
+github.com/SORNISITH/app-kit v0.16.0 h1:ZMlgvfd1TfrKcRC8+hV9oS3kTzkSahc8nutYDCfkieM=
+github.com/SORNISITH/app-kit v0.16.0/go.mod h1:Ig6+Ij/Dp6ENyZSujC9SulV35QkEZmtpmRB/JcT5vIE=
 github.com/SORNISITH/audit-api v0.1.1 h1:sSaIBf/3o4ieYYGUYJ5QSJFbuIsZqx0JI2XHrBCGcVE=
 github.com/SORNISITH/audit-api v0.1.1/go.mod h1:6mBsYDcyOXr+RMKGKPU/5FyngOFI2TZLSCr822psKZ4=
 github.com/SORNISITH/auth-api v0.7.1 h1:p+JgXNaAooznoWj31+UzrZSV+a7If4qZyvn4oo+B1ao=
@@ -12,8 +12,8 @@ github.com/SORNISITH/auth-perm v0.4.2 h1:j+Xm7kXcu99pc1cRO+6HhJHMzIuoPcz2c5LoK7s
 github.com/SORNISITH/auth-perm v0.4.2/go.mod h1:pGUdUzlJRezDmnRvR09NFsAiizVB0PtyJoUOaQq0Kd8=
 github.com/SORNISITH/auth-perm-ui v0.3.3 h1:4xRUDSIk2t2DLDPCQjmE6pSEHNM1pJm3DD6kA3FQokk=
 github.com/SORNISITH/auth-perm-ui v0.3.3/go.mod h1:HbwekynwHPk1yzTZM0w3nYuZgzRvZqn0gQzgC+oBGe8=
-github.com/SORNISITH/auth-ui v0.5.3 h1:eJCUvFVzvJXEHU/xZeiDv/JpTnJxyG7mOBtYABMTa/M=
-github.com/SORNISITH/auth-ui v0.5.3/go.mod h1:2SBOiH9jcDHjsbBcMf31GcqjKRUa9pv1cDMQveV0r9U=
+github.com/SORNISITH/auth-ui v0.6.0 h1:+hd8xvd+V8k3Z2MobeHi5Ziualjz0e9ePxMplPdHzAg=
+github.com/SORNISITH/auth-ui v0.6.0/go.mod h1:2SBOiH9jcDHjsbBcMf31GcqjKRUa9pv1cDMQveV0r9U=
 github.com/SORNISITH/backup-api v0.4.1 h1:YfAWGEvwlY+U530IrXWo5jypcs1BIW487P61fQiDaL0=
 github.com/SORNISITH/backup-api v0.4.1/go.mod h1:KpM0qxduGjVWPNvBtFQ/7/7ierATeydJSPaDHmTS5Ss=
 github.com/SORNISITH/comment-api v0.5.0 h1:ebsNRoC1DPsTIs5kxzRphrZAkkrxZ0scbACzKJYPNwo=
